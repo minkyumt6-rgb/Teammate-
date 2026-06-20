@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamMate AI - 대학생 팀플 AI 자동 매칭 플랫폼 (GitHub Pages)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background glow elements for aesthetic depth -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-people-group logo-icon"></i>
+                <span class="logo-text">TeamMate <span class="highlight">AI</span></span>
+            </div>
+            <div class="header-actions" id="header-user-info" style="display: none;">
+                <span class="user-badge">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span id="header-student-name">김민준</span>
+                </span>
+                <button id="btn-logout" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-right-from-bracket"></i> 로그아웃
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- VIEW 1: Portal Authentication -->
+            <section id="view-auth" class="auth-section card active">
+                <div class="card-header text-center">
+                    <h2>대학생 인증</h2>
+                    <p class="subtitle">실제 대학생만 이용 가능하도록 학교 포털 계정으로 인증해 주세요.</p>
+                </div>
+                <form id="form-auth" class="auth-form">
+                    <div class="form-group">
+                        <label for="school-select">학교 선택</label>
+                        <div class="school-grid">
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="sogang" checked>
+                                <span class="chip-label">서강대</span>
+                            </label>
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="snu">
+                                <span class="chip-label">서울대</span>
+                            </label>
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="yonsei">
+                                <span class="chip-label">연세대</span>
+                            </label>
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="korea">
+                                <span class="chip-label">고려대</span>
+                            </label>
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="skku">
+                                <span class="chip-label">성균관대</span>
+                            </label>
+                            <label class="school-chip">
+                                <input type="radio" name="school" value="hanyang">
+                                <span class="chip-label">한양대</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portal-id"><i class="fa-solid fa-user"></i> 포털 아이디</label>
+                        <input type="text" id="portal-id" placeholder="포털 아이디 또는 학번 입력" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portal-pw"><i class="fa-solid fa-lock"></i> 포털 비밀번호</label>
+                        <input type="password" id="portal-pw" placeholder="포털 비밀번호 입력" required>
+                    </div>
+
+                    <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-shield-halved"></i> 포털 계정으로 인증하기
+                    </button>
+                </form>
+                
+                <div class="info-footer">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>입력하신 비밀번호는 저장되거나 유출되지 않으며, 즉시 파기됩니다. (GitHub Pages 버전)</span>
+                </div>
+            </section>
+
+
+            <!-- VIEW 2: Profile & Class Schedule Setup -->
+            <section id="view-profile" class="profile-section card">
+                <div class="card-header">
+                    <span class="step-badge">STEP 2</span>
+                    <h2>수업 및 내 정보 입력</h2>
+                    <p class="subtitle" id="profile-welcome">안녕하세요, 님! 매칭을 위한 수업과 세부 정보를 설정해 주세요.</p>
+                </div>
+                
+                <form id="form-profile">
+                    <!-- Class Details -->
+                    <div class="section-title">수업 정보</div>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label for="class-name">수업명</label>
+                            <input type="text" id="class-name" placeholder="예: 컴퓨터공학개론, 경제학원론" required>
+                        </div>
+                        <div class="form-group col-6">
+                            <label for="class-division">분반 번호</label>
+                            <input type="text" id="class-division" placeholder="예: 01, 02 (숫자만)" required>
+                        </div>
+                    </div>
+
+                    <!-- MBTI -->
+                    <div class="section-title">본인 MBTI 성향</div>
+                    <div class="mbti-container">
+                        <div class="mbti-dimension" data-dim="EI">
+                            <button type="button" class="mbti-btn active" data-val="E">E (외향)</button>
+                            <button type="button" class="mbti-btn" data-val="I">I (내향)</button>
+                        </div>
+                        <div class="mbti-dimension" data-dim="NS">
+                            <button type="button" class="mbti-btn active" data-val="N">N (직관)</button>
+                            <button type="button" class="mbti-btn" data-val="S">S (감각)</button>
+                        </div>
+                        <div class="mbti-dimension" data-dim="FT">
+                            <button type="button" class="mbti-btn active" data-val="F">F (감정)</button>
+                            <button type="button" class="mbti-btn" data-val="T">T (사고)</button>
+                        </div>
+                        <div class="mbti-dimension" data-dim="PJ">
+                            <button type="button" class="mbti-btn active" data-val="P">P (인식)</button>
+                            <button type="button" class="mbti-btn" data-val="J">J (판단)</button>
+                        </div>
+                    </div>
+
+                    <!-- Scheduler Grid -->
+                    <div class="section-title">
+                        회의 가능 시간 설정 
+                        <span class="helper-text">(겹치는 회의 시간이 최소 2개 이상이어야 매칭이 가능합니다)</span>
+                    </div>
+                    
+                    <div class="scheduler-wrapper">
+                        <div class="scheduler-grid" id="schedule-grid">
+                            <!-- Header Row: Day Names -->
+                            <div class="grid-header">구분</div>
+                            <div class="grid-header">월</div>
+                            <div class="grid-header">화</div>
+                            <div class="grid-header">수</div>
+                            <div class="grid-header">목</div>
+                            <div class="grid-header">금</div>
+                            <div class="grid-header">토</div>
+                            <div class="grid-header">일</div>
+
+                            <!-- Row 1: Morning -->
+                            <div class="grid-row-header">오전 (09:00 - 13:00)</div>
+                            <div class="grid-cell" data-day="Mon" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Tue" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Wed" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Thu" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Fri" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Sat" data-slot="morning"></div>
+                            <div class="grid-cell" data-day="Sun" data-slot="morning"></div>
+
+                            <!-- Row 2: Afternoon -->
+                            <div class="grid-row-header">오후 (13:00 - 18:00)</div>
+                            <div class="grid-cell" data-day="Mon" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Tue" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Wed" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Thu" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Fri" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Sat" data-slot="afternoon"></div>
+                            <div class="grid-cell" data-day="Sun" data-slot="afternoon"></div>
+
+                            <!-- Row 3: Evening -->
+                            <div class="grid-row-header">저녁 (18:00 - 22:00)</div>
+                            <div class="grid-cell" data-day="Mon" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Tue" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Wed" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Thu" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Fri" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Sat" data-slot="evening"></div>
+                            <div class="grid-cell" data-day="Sun" data-slot="evening"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block mt-4">
+                        <i class="fa-solid fa-clipboard-check"></i> 수업 등록 및 AI 매칭 신청
+                    </button>
+                </form>
+            </section>
+
+
+            <!-- VIEW 3: Dashboard & Match Results -->
+            <section id="view-dashboard" class="dashboard-section">
+                <!-- Top Overview -->
+                <div class="overview-grid">
+                    <div class="card overview-card">
+                        <div class="overview-icon purple-glow"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="overview-info">
+                            <span class="label">소속 및 전공</span>
+                            <h3 id="dash-student-school">서강대학교</h3>
+                            <p id="dash-student-dept">컴퓨터공학과</p>
+                        </div>
+                    </div>
+                    <div class="card overview-card">
+                        <div class="overview-icon green-glow"><i class="fa-solid fa-id-card"></i></div>
+                        <div class="overview-info">
+                            <span class="label">포털 학번 ID</span>
+                            <h3 id="dash-student-id">sogang_20231234</h3>
+                            <p>정상 인증됨</p>
+                        </div>
+                    </div>
+                    <div class="card overview-card">
+                        <div class="overview-icon gold-glow"><i class="fa-solid fa-star"></i></div>
+                        <div class="overview-info">
+                            <span class="label">팀플 신뢰도 평점</span>
+                            <h3 id="dash-student-rating">4.8 / 5.0</h3>
+                            <p id="dash-student-rating-count">2번의 평가 완료</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Classes & Teams -->
+                <div class="card dashboard-main-card">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2>내 팀 프로젝트 및 매칭 결과</h2>
+                            <p class="subtitle">수강 중인 과목과 해당 분반의 팀 매칭 현황입니다.</p>
+                        </div>
+                        <button id="btn-add-class" class="btn btn-secondary">
+                            <i class="fa-solid fa-plus"></i> 새 수업 추가하기
+                        </button>
+                    </div>
+
+                    <div id="classes-list-container">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Peer Evaluation Modal -->
+        <div class="modal-overlay" id="eval-modal">
+            <div class="modal-card card">
+                <div class="modal-header">
+                    <h3>팀원 협업 평가</h3>
+                    <button class="modal-close" id="btn-modal-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="subtitle text-center">프로젝트가 끝나셨나요? 팀원에 대한 솔직한 피드백을 작성해 주세요.<br>평가는 무임승차를 방지하고 차기 매칭의 신뢰성 데이터로 사용됩니다.</p>
+                    
+                    <div class="evaluatee-badge">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span id="eval-target-name">홍길동 (경영학과)</span>
+                    </div>
+
+                    <form id="form-eval">
+                        <input type="hidden" id="eval-target-id">
+                        <input type="hidden" id="eval-class-name">
+                        <input type="hidden" id="eval-class-division">
+                        
+                        <div class="form-group text-center">
+                            <label>협업 별점</label>
+                            <div class="star-rating">
+                                <i class="fa-regular fa-star star-btn" data-rating="1"></i>
+                                <i class="fa-regular fa-star star-btn" data-rating="2"></i>
+                                <i class="fa-regular fa-star star-btn" data-rating="3"></i>
+                                <i class="fa-regular fa-star star-btn" data-rating="4"></i>
+                                <i class="fa-regular fa-star star-btn" data-rating="5"></i>
+                            </div>
+                            <span class="rating-text" id="rating-desc">별점을 선택해주세요</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eval-comment">상세 평가 글 (의사소통, 책임감, 기여도 등)</label>
+                            <textarea id="eval-comment" rows="4" placeholder="팀원에 대해 솔직하게 적어주세요. 무임승차 여부, 약속 시간 엄수, 적극성 등 (최소 10자 이상)" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-paper-plane"></i> 평가 완료 및 제출
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 TeamMate AI. Designed for College Students.</p>
+        </footer>
+    </div>
+
+    <!-- Alert / Toast Messages -->
+    <div id="toast" class="toast">알림 메시지</div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
